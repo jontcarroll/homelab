@@ -1,0 +1,17 @@
+volumes:
+  tailscale:
+services:
+  tailscale:
+    hostname: ${HOST}                         # This will become the tailscale device name
+    image: tailscale/tailscale
+    volumes:
+      - tailscale:/var/lib/tailscale        # State data will be stored in this directory
+      - "/dev/net/tun:/dev/net/tun"           # Required for tailscale to work
+    cap_add:                                    # Required for tailscale to work
+      - net_admin
+      - sys_module
+    # command: tailscaled
+    environment:
+      - TS_AUTHKEY=${AUTHKEY}          # Your auth key from https://login.tailscale.com/admin/settings/keys
+      - TS_EXTRA_ARGS=${ARGS}
+      - TS_STATE_DIR=/var/lib/tailscale/

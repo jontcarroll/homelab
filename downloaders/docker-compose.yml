@@ -1,0 +1,30 @@
+version: "3.8"
+services:
+  qbt:
+    container_name: qbt
+    image: linuxserver/qbittorrent
+    network_mode: "container:gluetun"
+    volumes:
+      - ${APPDATA_ROOT}/qbittorrent/config:/config
+      - ${SERVARR_ROOT}/torrents:/data/downloads/torrents
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=${UMASK}
+      - TZ=${TZ}
+      - WEBUI_PORT=8181
+    restart: unless-stopped
+    
+  sabnzbd:
+    container_name: sabnzbd
+    image: lscr.io/linuxserver/sabnzbd:latest
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=${UMASK}
+      - TZ=${TZ}
+    volumes:
+      - ${APPDATA_ROOT}/sabnzbd/config:/config
+      - ${SERVARR_ROOT}/usenet:/data/downloads/usenet
+    restart: unless-stopped

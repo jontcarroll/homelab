@@ -1,0 +1,15 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    ports:
+      - 3000:3000
+    volumes:
+      - ${CONFIG_ROOT}:/app/config
+      - ${IMAGES_ROOT}:/app/public/images
+      - ${ICONS_ROOT}:/app/public/icons
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=lan.middleearth.live
+    env_file:
+      stack.env
+    restart: unless-stopped

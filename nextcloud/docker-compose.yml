@@ -1,0 +1,80 @@
+---
+version: '3'
+
+services:
+  nextcloud:
+    image: nextcloud-ffmpeg:latest
+    container_name: nextcloud
+    restart: unless-stopped
+    networks: 
+      - cloud
+    depends_on:
+      - nextclouddb
+      - nextcloudredis
+    ports:
+      - 8081:80
+    volumes:
+      - ${APPDATA_ROOT}/html:/var/www/html
+      - ${APPDATA_ROOT}/custom_apps:/var/www/html/custom_apps
+      - ${APPDATA_ROOT}/config:/var/www/html/config
+      - ${DATA_ROOT}/data:/var/www/html/data
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Los_Angeles
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_PASSWORD=dbpassword
+      - MYSQL_HOST=nextclouddb
+      - REDIS_HOST=nextcloudredis
+      - OVERWRITECLIURL=https://nc.lan.middleearth.live
+      - OVERWRITEPROTOCOL=https
+
+  nextclouddb:
+    image: mariadb
+    container_name: nextcloud-db
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    networks: 
+      - cloud
+    volumes:
+      - ./nextclouddb:/var/lib/mysql
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Los_Angeles
+      - MYSQL_RANDOM_ROOT_PASSWORD=true
+      - MYSQL_PASSWORD=dbpassword
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      
+  collabora:
+    image: collabora/code
+    container_name: collabora
+    restart: unless-stopped
+    networks: 
+      - cloud
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Los_Angeles
+      - password=password
+      - username=nextcloud
+      - domain=example.com
+      - extra_params=--o:ssl.enable=true
+    ports:
+      - 9980:9980
+
+  nextcloudredis:
+    image: redis:alpine
+    restart: unless-stopped
+    container_name: nextcloud-redis
+    volumes:
+      - ${DATA_ROOT}/redis:/data  
+    networks: 
+      - cloud
+
+networks:
+  cloud:
+    name: cloud
+    driver: bridge

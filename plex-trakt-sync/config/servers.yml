@@ -1,0 +1,15 @@
+servers:
+  default:
+    token: null
+    urls:
+    - null
+    - null
+    id: null
+    config: null
+  My Server:
+    token: xxx
+    urls:
+    - http://10.1.80.10:32400
+    - http://192.168.65.254:32400
+    id: 887fdb7591e2a4f1a22f763f5603fc4a3392bdb4
+    config: null

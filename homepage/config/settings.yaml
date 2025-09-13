@@ -1,0 +1,36 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/latest/configs/settings
+
+title: Middle Earth
+
+background:
+  image: /images/background.jpg
+  blur: sm # sm, md, xl... see https://tailwindcss.com/docs/backdrop-blur
+
+theme: dark
+color: slate
+
+useEqualHeights: true  
+
+layout:
+  Services:
+    header: true
+    columns: 1
+  Smart Home:
+    header: true
+    columns: 1
+  Servarr:
+    header: true
+    style: row
+    columns: 2
+  Hypervisors:
+    header: true
+    columns: 2
+  Management:
+    header: true
+    columns: 2
+  Other:
+    header: true
+    style: row
+    columns: 4

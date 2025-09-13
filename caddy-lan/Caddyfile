@@ -1,0 +1,122 @@
+{
+	email me@joncarroll.dev
+}
+
+*.lan.middleearth.live, lan.middleearth.live {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+
+    @index host lan.middleearth.live
+	handle @index {
+		reverse_proxy http://servarr.lan:3000
+	}
+
+	@pihole-root {
+        host pihole.lan.middleearth.live
+        path /
+    }
+    redir @pihole-root /admin
+
+
+	@pihole host pihole.lan.middleearth.live
+    handle @pihole {
+        reverse_proxy http://10.0.0.30
+    }
+
+	@dashboard host dashboard.lan.middleearth.live
+	handle @dashboard {
+		reverse_proxy http://servarr.lan:3000
+	}
+
+    @pve-rohan host pve-rohan.lan.middleearth.live
+	handle @pve-rohan {
+		reverse_proxy https://pve-rohan.lan:8006 {
+			transport http {
+					tls
+					tls_insecure_skip_verify
+			}
+		}
+	}
+
+	@truenas host truenas.lan.middleearth.live
+	handle @truenas {
+		reverse_proxy http://truenas.lan:80
+	}
+
+	@truenas-backup host truenas-backup.lan.middleearth.live
+	handle @truenas-backup {
+		reverse_proxy http://truenas-backup.lan:80
+	}
+
+	@ha host ha.lan.middleearth.live
+	handle @ha {
+		reverse_proxy http://ha.lan:8123
+	}
+
+	@portainer host portainer.lan.middleearth.live
+	handle @portainer {
+		reverse_proxy https://portainer.lan:9443 {
+			transport http {
+					tls
+					tls_insecure_skip_verify
+			}
+		}
+	}
+
+	@servarr host servarr.lan.middleearth.live
+	handle @servarr {
+		reverse_proxy https://servarr.lan:9443 {
+			transport http {
+					tls
+					tls_insecure_skip_verify
+			}
+		}
+	}
+
+	@sabnzbd host sabnzbd.lan.middleearth.live
+	handle @sabnzbd {
+		reverse_proxy http://servarr.lan:8080
+	}
+
+	@qbt host qbt.lan.middleearth.live
+	handle @qbt {
+		reverse_proxy http://servarr.lan:8181
+	}
+
+	@prowlarr host prowlarr.lan.middleearth.live
+	handle @prowlarr {
+		reverse_proxy http://servarr.lan:9696
+	}
+
+	@radarr host radarr.lan.middleearth.live
+	handle @radarr {
+		reverse_proxy http://servarr.lan:7878
+	}
+
+	@sonarr host sonarr.lan.middleearth.live
+	handle @sonarr {
+		reverse_proxy http://servarr.lan:8989
+	}
+
+	@lidarr host lidarr.lan.middleearth.live
+	handle @lidarr {
+		reverse_proxy http://servarr.lan:8686
+	}
+
+	@bazarr host bazarr.lan.middleearth.live
+	handle @bazarr {
+		reverse_proxy http://servarr.lan:6767
+	}
+
+	@tdarr host tdarr.lan.middleearth.live
+	handle @tdarr {
+		reverse_proxy http://portainer.lan:8265
+	}
+
+
+	@music host music.lan.middleearth.live
+    handle @music {
+        reverse_proxy http://portainer.lan:4533
+    }
+}

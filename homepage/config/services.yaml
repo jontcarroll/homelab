@@ -1,0 +1,258 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/latest/configs/services
+# icons found here https://github.com/walkxcode/dashboard-icons
+
+- Services:
+    - Emby:
+        icon: emby.svg
+        href: "{{HOMEPAGE_VAR_EMBY_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_EMBY_URL}}"
+        widget:
+            type: emby
+            url: "{{HOMEPAGE_VAR_EMBY_URL}}"
+            key: "{{HOMEPAGE_VAR_EMBY_API_KEY}}"
+            enableBlocks: false # optional, defaults to false
+            enableNowPlaying: true # optional, defaults to true
+            enableUser: true # optional, defaults to false
+            showEpisodeNumber: false # optional, defaults to false
+            expandOneStreamToTwoRows: true # optional, defaults to true
+    # - Plex:
+    #     icon: plex.svg
+    #     href: "{{HOMEPAGE_VAR_PLEX_URL}}"
+    #     siteMonitor: "{{HOMEPAGE_VAR_PLEX_URL}}"
+    #     widget:
+    #         type: plex
+    #         url: "{{HOMEPAGE_VAR_PLEX_URL}}"
+    #         key: "{{HOMEPAGE_VAR_PLEX_API_KEY}}"
+    #         fields: ["streams", "movies", "tv"]
+    - Navidrome:
+        icon: navidrome.svg
+        href: "{{HOMEPAGE_VAR_NAVIDROME_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_NAVIDROME_URL}}"
+        widget:
+            type: navidrome
+            url: "{{HOMEPAGE_VAR_NAVIDROME_URL}}"
+            user: "{{HOMEPAGE_VAR_NAVIDROME_USER}}"
+            token: "{{HOMEPAGE_VAR_NAVIDROME_TOKEN}}" #md5(password + salt)
+            salt: "{{HOMEPAGE_VAR_NAVIDROME_SALT}}"
+    - Jellyseerr:
+        icon: jellyseerr.svg
+        href: "{{HOMEPAGE_VAR_JELLYSEER_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_JELLYSEER_URL}}"
+    - Nextcloud:
+        icon: nextcloud.svg
+        href: "{{HOMEPAGE_VAR_NEXTCLOUD_URL}}"
+        ping: "{{HOMEPAGE_VAR_NEXTCLOUD_URL}}"
+
+- Smart Home:
+    - Home Assistant:
+        icon: home-assistant.svg
+        href: "{{HOMEPAGE_VAR_HA_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_HA_URL}}"
+    - Home Assistant (Remote):
+        icon: home-assistant.svg
+        href: "{{HOMEPAGE_VAR_HA_REMOTE_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_HA_REMOTE_URL}}"
+    - Zigbee2MQTT:
+        icon: /icons/z2m.png
+        href: "{{HOMEPAGE_VAR_Z2M_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_Z2M_URL}}"
+    - SMLIGHT SLZB-06M:
+        icon: /icons/smlight.svg
+        href: "{{HOMEPAGE_VAR_SMLIGHT_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_SMLIGHT_URL}}"
+
+- Hypervisors:
+    - Proxmox:
+        icon: proxmox.svg
+        href: "{{HOMEPAGE_VAR_PVE_ROHAN_URL}}"
+        description: rohan (primary)
+        siteMonitor: "{{HOMEPAGE_VAR_PVE_ROHAN_URL}}"
+        widget:
+            type: proxmox
+            url: "{{HOMEPAGE_VAR_PVE_ROHAN_URL}}"
+            username: "{{HOMEPAGE_VAR_PVE_ROHAN_USER}}"
+            password: "{{HOMEPAGE_VAR_PVE_ROHAN_PW}}"
+            node: rohan
+    - Proxmox:
+        icon: proxmox.svg
+        href: "{{HOMEPAGE_VAR_PVE_SHIRE_URL}}"
+        description: shire (backup)
+        siteMonitor: "{{HOMEPAGE_VAR_PVE_SHIRE_URL}}"
+        # widget:
+        #     type: proxmox
+        #     url: "{{HOMEPAGE_VAR_PVE_SHIRE_URL}}"
+        #     username: "{{HOMEPAGE_VAR_PVE_SHIRE_USER}}"
+        #     password: "{{HOMEPAGE_VAR_PVE_SHIRE_PW}}"
+        #     node: shire
+    - Proxmox:
+        icon: proxmox.svg
+        href: "{{HOMEPAGE_VAR_PVE_ISENGARD_URL}}"
+        description: isengard (proxy + dashboard)
+        siteMonitor: "{{HOMEPAGE_VAR_PVE_ISENGARD_URL}}"
+        # widget:
+        #     type: proxmox
+        #     url: "{{HOMEPAGE_VAR_PVE_ISENGARD_URL}}"
+        #     username: "{{HOMEPAGE_VAR_PVE_ISENGARD_USER}}"
+        #     password: "{{HOMEPAGE_VAR_PVE_ISENGARD_PW}}"
+        #     node: isengard
+    - Proxmox:
+        icon: proxmox.svg
+        href: "{{HOMEPAGE_VAR_PVE_MORDOR_URL}}"
+        description: mordor (analytics)
+        siteMonitor: "{{HOMEPAGE_VAR_PVE_MORDOR_URL}}"
+        # widget:
+        #     type: proxmox
+        #     url: "{{HOMEPAGE_VAR_PVE_MORDOR_URL}}"
+        #     username: "{{HOMEPAGE_VAR_PVE_MORDOR_USER}}"
+        #     password: "{{HOMEPAGE_VAR_PVE_MORDOR_PW}}"
+        #     node: mordor
+- Management:
+    - pfSense:
+        icon: pfsense.svg
+        href: "{{HOMEPAGE_VAR_PFSENSE_URL}}"
+    - ASRock IPMI:
+        icon: /icons/asrock.jpg
+        href: "{{HOMEPAGE_VAR_ASROCK_IPMI_URL}}"
+    - UniFi:
+        icon: unifi.svg
+        href: "{{HOMEPAGE_VAR_UNIFI_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_UNIFI_URL}}"
+        widget:
+            type: unifi
+            url: "{{HOMEPAGE_VAR_UNIFI_URL}}"
+            username:  "{{HOMEPAGE_VAR_UNIFI_USER}}"
+            password:  "{{HOMEPAGE_VAR_UNIFI_PW}}"
+    - TrueNAS:
+        icon: truenas.svg
+        href: "{{HOMEPAGE_VAR_TRUENAS_URL}}"
+        siteMonitor: "http://truenas.lan"
+        description: primary
+        widget:
+            type: truenas
+            url: "{{HOMEPAGE_VAR_TRUENAS_URL}}"
+            key: "{{HOMEPAGE_VAR_TRUENAS_KEY}}"
+    - TrueNAS:
+        icon: truenas.svg
+        href: "{{HOMEPAGE_VAR_TRUENAS_BACKUP_URL}}"
+        siteMonitor: "http://truenas-backup.lan"
+        description: backup
+        # widget:
+        #     type: truenas
+        #     url: "{{HOMEPAGE_VAR_TRUENAS_BACKUP_URL}}"
+        #     key: "{{HOMEPAGE_VAR_TRUENAS_BACKUP_KEY}}"
+    - Portainer:
+        icon: portainer.svg
+        href: "{{HOMEPAGE_VAR_PORTAINER_PUBLIC_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_PORTAINER_PUBLIC_URL}}"
+        description: public
+        widget:
+            type: portainer
+            url: "{{HOMEPAGE_VAR_PORTAINER_PUBLIC_URL}}"
+            env: 2
+            key: "{{HOMEPAGE_VAR_PORTAINER_PUBLIC_KEY}}"
+    - Portainer:
+        icon: portainer.svg
+        href: "{{HOMEPAGE_VAR_PORTAINER_SERVARR_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_PORTAINER_SERVARR_URL}}"
+        description: servarr
+        # widget:
+        #     type: public
+        #     url: "{{HOMEPAGE_VAR_PORTAINER_SERVARR_URL}}"
+        #     env: 2
+        #     key: "{{HOMEPAGE_VAR_PORTAINER_SERVARR_KEY}}"
+
+- Servarr:
+    - SABnzbd:
+        icon: sabnzbd.svg
+        description: Usenet
+        href: "{{HOMEPAGE_VAR_SABNZBD_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_SABNZBD_URL}}"
+        widget:
+            type: sabnzbd
+            url: "{{HOMEPAGE_VAR_SABNZBD_URL}}"
+            key: "{{HOMEPAGE_VAR_SABNZBD_KEY}}"
+    - qBittorrent:
+        icon: qbittorrent.svg
+        description: Torrents
+        href: "{{HOMEPAGE_VAR_QBT_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_QBT_URL}}"
+        widget:
+            type: qbittorrent
+            url: "{{HOMEPAGE_VAR_QBT_URL}}"
+            username: "{{HOMEPAGE_VAR_QBT_USER}}"
+            password: "{{HOMEPAGE_VAR_QBT_PW}}"
+    - Prowlarr:
+        icon: prowlarr.svg
+        description: Indexer
+        href: "{{HOMEPAGE_VAR_PROWLARR_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_PROWLARR_URL}}"
+    - Radarr:
+        icon: radarr.svg
+        description: Movies
+        href: "{{HOMEPAGE_VAR_RADARR_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_RADARR_URL}}"
+    - Sonarr:
+        icon: sonarr.svg
+        description: TV Shows
+        href: "{{HOMEPAGE_VAR_SONARR_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_SONARR_URL}}"
+    - Bazaar:
+        icon: bazarr.svg
+        description: Subtitles
+        href: "{{HOMEPAGE_VAR_BAZARR_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_BAZARR_URL}}"
+    - Lidarr:
+        icon: lidarr.svg
+        description: Music
+        href: "{{HOMEPAGE_VAR_LIDARR_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_LIDARR_URL}}"
+
+
+
+# - DNS:
+#     - Pi-Hole1:
+#         icon: pi-hole.svg
+#         href: "{{HOMEPAGE_VAR_PIHOLE_URL_1}}"
+#         description: quasar
+#         widget:
+#             type: pihole
+#             url: "{{HOMEPAGE_VAR_PIHOLE_URL_1}}"
+#             key: "{{HOMEPAGE_VAR_PIHOLE_API_KEY_1}}"
+#     - Pi-Hole2:
+#         icon: pi-hole.svg
+#         href: "{{HOMEPAGE_VAR_PIHOLE_URL_2}}"
+#         description: blazar
+#         widget:
+#             type: pihole
+#             url: "{{HOMEPAGE_VAR_PIHOLE_URL_2}}"
+#             key: "{{HOMEPAGE_VAR_PIHOLE_API_KEY_2}}"
+#     - Pi-Hole3:
+#         icon: pi-hole.svg
+#         href: "{{HOMEPAGE_VAR_PIHOLE_URL_3}}"
+#         description: electron
+#         widget:
+#             type: pihole
+#             url: "{{HOMEPAGE_VAR_PIHOLE_URL_3}}"
+#             key: "{{HOMEPAGE_VAR_PIHOLE_API_KEY_3}}"
+
+
+
+# - Remote Access:
+
+# - Home Automation:
+#     - Home Assistant:
+#         icon: home-assistant.svg
+#         href: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}"
+#         description: home
+#         widget:
+#             type: homeassistant
+#             url: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}"
+#             key: "{{HOMEPAGE_VAR_HOME_ASSISTANT_API_KEY}}"
+# - Other:
+#     - GitHub:
+#         icon: github.svg
+#         href: https://github.com
+#         description: source code
+

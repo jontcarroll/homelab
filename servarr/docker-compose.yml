@@ -1,0 +1,97 @@
+networks:
+  proxy:
+    external: true
+services:
+
+  prowlarr: # (Indexer)
+    image: ghcr.io/hotio/prowlarr
+    container_name: prowlarr
+    networks:
+      - proxy
+    ports:
+      - 9696:9696 
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=${UMASK}
+      - TZ=${TZ}
+    volumes:
+      - ${APPDATA_ROOT}/prowlarr:/config
+      - ${DOWNLOADS_ROOT}:/data/downloads
+    restart: unless-stopped
+
+  radarr: # (Movies)
+    image: linuxserver/radarr:latest
+    container_name: radarr
+    networks:
+      - proxy
+    ports:
+      - 7878:7878
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=${UMASK}
+      - TZ=${TZ}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${APPDATA_ROOT}/radarr/config:/config
+      - ${MEDIA_ROOT}:/data/media
+      - ${DOWNLOADS_ROOT}:/data/downloads
+    restart: unless-stopped
+
+  sonarr: # (TV)
+    image: linuxserver/sonarr:latest
+    container_name: sonarr
+    networks:
+      - proxy
+    ports:
+      - 8989:8989
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=${UMASK}
+      - TZ=${TZ}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${APPDATA_ROOT}/sonarr/config:/config
+      - ${MEDIA_ROOT}:/data/media
+      - ${DOWNLOADS_ROOT}:/data/downloads
+    restart: unless-stopped
+
+  lidarr: # (Music)
+    image: blampe/lidarr:latest
+    container_name: lidarr
+    networks:
+      - proxy
+    ports:
+      - 8686:8686
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=${UMASK}
+      - TZ=${TZ}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${APPDATA_ROOT}/lidarr/config:/config
+      - ${MEDIA_ROOT}:/data/media
+      - ${DOWNLOADS_ROOT}:/data/downloads
+    restart: unless-stopped
+
+  bazarr: # (Subtitles)
+    image: linuxserver/bazarr:latest
+    container_name: bazarr
+    networks:
+      - proxy
+    ports:
+      - 6767:6767
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=${UMASK}
+      - TZ=${TZ}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${APPDATA_ROOT}/bazarr/config:/config
+      - ${MEDIA_ROOT}:/data/media
+    restart: unless-stopped
+
